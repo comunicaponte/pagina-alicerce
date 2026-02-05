@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alicerce - Núcleo Formativo | A Ponte BH</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* --- BLOQUEIO DE ESTILOS DA PLATAFORMA --- */
+    @import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded");
+
+    body,
+    html {
+      padding: 0 !important;
+      margin: 0 !important;
+      background-color: #26364a !important;
+    }
+
+    .page.container.row,
+    #page.container,
+    .home-about>.section-.page-section {
+      width: 100% !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      max-width: 100% !important;
+    }
+
+    /* --- ESTILOS GERAIS --- */
+    :root {
+      --cor-primaria: #26364a;
+      --cor-secundaria: #beb099;
+      --cor-fundo-claro: #f8f9fa;
+      --cor-branco: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box !important;
+    }
+
+    body {
+      font-family: "Montserrat", sans-serif;
+      background-color: var(--cor-fundo-claro);
+      line-height: 1.5;
+      color: #333;
+    }
+
+    /* HERO SECTION - TÍTULO GIGANTE */
+    .hero-section {
+      background-color: var(--cor-primaria);
+      color: var(--cor-branco);
+      height: 460px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-title {
+      font-size: 5rem !important;
+      font-weight: 900 !important;
+      color: #ffffff !important;
+      text-transform: uppercase;
+      margin: 0 !important;
+      line-height: 1 !important;
+      letter-spacing: -2px;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-subtitle {
+      font-size: 1.5rem !important;
+      font-weight: 400;
+      color: var(--cor-secundaria) !important;
+      margin-top: 15px !important;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    /* INTRODUÇÃO */
+    .intro-section {
+      background-color: var(--cor-branco);
+      padding: 50px 20px 20px 20px !important;
+      text-align: center;
+    }
+
+    .intro-text p {
+      font-size: 1.2rem !important;
+      color: #444 !important;
+      max-width: 800px;
+      margin: 0 auto 20px auto !important;
+    }
+
+    /* SEÇÃO DE CURSOS */
+    .section-cursos {
+      background-color: var(--cor-branco);
+      padding: 20px 20px 10px 20px !important;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px !important;
+    }
+
+    .section-title {
+      font-size: 2.5rem !important;
+      font-weight: 800 !important;
+      color: var(--cor-primaria) !important;
+      text-transform: uppercase;
+    }
+
+    /* GRID */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .grid-cursos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      /* Card um pouco mais largo */
+      gap: 40px !important;
+      padding-bottom: 0 !important;
+    }
+
+    /* --- NOVO DESIGN DO CARD --- */
+    .card {
+      background-color: #ffffff !important;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      /* Sombra mais suave */
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #f0f0f0;
+      height: 100%;
+    }
+
+    .card-video {
+      position: relative;
+      padding-top: 56.25%;
+      background: #000;
+    }
+
+    .card-video iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* CORPO DO CARD - DIAGRAMAÇÃO MELHORADA */
+    .card-body {
+      /* Aumento significativo do padding lateral para "respiro" */
+      padding: 30px 35px 35px 35px !important;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      text-align: left;
+    }
+
+    .card-title {
+      font-size: 1.6rem !important;
+      font-weight: 800 !important;
+      color: #26364a !important;
+      /* Azul escuro */
+      margin-top: 0 !important;
+      margin-bottom: 20px !important;
+      /* Espaço maior abaixo do título */
+      line-height: 1.2 !important;
+    }
+
+    .card-text {
+      font-size: 1.05rem !important;
+      color: #444444 !important;
+      /* Cinza escuro para leitura */
+      margin-bottom: 30px !important;
+      /* Espaço antes do botão */
+      line-height: 1.7 !important;
+      /* Linhas mais espaçadas para leitura fácil */
+      font-weight: 500 !important;
+    }
+
+    .requisito {
+      display: block;
+      margin-top: 15px !important;
+      font-size: 0.85rem !important;
+      color: #d9534f !important;
+      font-style: italic;
+      font-weight: 600;
+      border-top: 1px solid #eee;
+      padding-top: 10px !important;
+    }
+
+    .btn-card {
+      background-color: var(--cor-primaria) !important;
+      color: #ffffff !important;
+      padding: 18px 0 !important;
+      /* Botão mais alto */
+      border-radius: 12px;
+      font-weight: 800 !important;
+      text-align: center;
+      text-decoration: none !important;
+      display: block;
+      width: 100%;
+      text-transform: uppercase;
+      font-size: 0.95rem !important;
+      margin-top: auto;
+      /* Empurra para o fundo do card */
+      letter-spacing: 1px;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-card:hover {
+      transform: translateY(-2px);
+      background-color: #1a2533 !important;
+    }
+
+    /* RODAPÉ */
+    footer {
+      background-color: var(--cor-primaria);
+      color: var(--cor-branco);
+      text-align: center;
+      padding: 80px 20px !important;
+      margin-top: 0 !important;
+      border-top: 10px solid var(--cor-secundaria);
+    }
+
+    .footer-cta h2 {
+      font-size: 2.8rem !important;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .footer-cta span {
+      color: var(--cor-secundaria);
+    }
+
+    /* RESPONSIVIDADE */
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 3rem !important;
+      }
+
+      .grid-cursos {
+        grid-template-columns: 1fr;
+        gap: 30px !important;
+      }
+
+      .card-body {
+        padding: 25px !important;
+      }
+
+      /* Padding um pouco menor no mobile */
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero-section">
+    <img src="https://github.com/ArthurSouzaC/ArthurSouzaC/blob/main/ALICERCE%20Branca%20(1).png?raw=true" alt="Logo Alicerce" width="350" />
+    <p class="hero-subtitle">Núcleo Formativo da Igreja A Ponte BH</p>
+  </header>
+
+  <section class="intro-section">
+    <div class="intro-container">
+      <div class="intro-text">
+        <p>
+          O Alicerce é o núcleo formativo da igreja A Ponte BH — um espaço
+          intencional de ensino e discipulado. Nossa missão é conduzir as
+          pessoas a uma fé que pensa, se aprofunda e leva à devoção na vida
+          cotidiana, refletindo numa presença ativa na cidade e no mundo.
+        </p>
+        <p>
+          Para que possamos crescer em amadurecimento e profundidade, formamos
+          cristãos arraigados na inerrância das escrituras, conscientes da
+          história da fé, firmes na doutrina e sensíveis à missão de Deus.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <main class="section-cursos">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Nossos Cursos</h2>
+      </div>
+
+      <div class="grid-cursos">
+        <article class="card">
+          <div class="card-video">
+            <iframe src="https://www.youtube.com/embed/6TixMo3QCQo?si=ELK9sr0sfOLc8KV1" title="Vídeo Fundamentos"
+              allowfullscreen></iframe>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3 class="card-title">Curso Fundamentos</h3>
+              <div class="card-text">
+                O Curso Fundamentos é a porta de entrada na nossa igreja.
+                Através dele, é possível entender melhor sobre os principais
+                assuntos da fé cristã e conhecer como a Ponte funciona e no
+                que acredita. Turma domingo - 11 semanas Turma segunda - 6
+                semanas Modalidade: Presencial
+              </div>
+            </div>
+            <a href="https://inchur.ch/DQCG1" class="btn-card" target="_blank">Inscrever no App</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-video">
+            <iframe src="https://www.youtube.com/embed/f2BfRdR5eMo?si=Ek48gu9VjSzfbPvu" title="Vídeo Missão de Deus"
+              allowfullscreen></iframe>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3 class="card-title">A Missão de Deus</h3>
+              <div class="card-text">
+                Teologia Bíblica - A História da Missão de Deus Introdução à
+                Cosmovisão e análise histórica do pensamento ocidental
+                Presença da Igreja na Cidade / Fé e Trabalho. Duração: 15
+                semanas Modalidade: Presencial
+                <span class="requisito">*Requisito: Curso Fundamentos</span>
+              </div>
+            </div>
+            <a href="https://inchur.ch/tNIJO" class="btn-card" target="_blank">Inscrever no App</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-video">
+            <iframe src="https://www.youtube.com/embed/5YmCCGrOPC8?si=pUZoMqovJXNq8kYv" title="Vídeo Pilares da Fé"
+              allowfullscreen></iframe>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3 class="card-title">Pilares da Fé Cristã</h3>
+              <div class="card-text">
+                O ser de Deus - Pai, Filho e Espírito Santo Criação, a
+                natureza humana e o problema do mal Salvação, doutrina da
+                igreja e consumação dos tempos Duração: 13 semanas Modalidade:
+                Presencial
+                <span class="requisito">*Requisito: Curso Fundamentos</span>
+              </div>
+            </div>
+            <a href="https://inchur.ch/vROYY" class="btn-card" target="_blank">Inscrever no App</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-video">
+            <iframe src="https://www.youtube.com/embed/ZUQB8WGUGcQ?si=sI0a2I0g-xv5f16u" title="Vídeo L'Abri"
+              allowfullscreen></iframe>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3 class="card-title">Escola L’Abri</h3>
+              <div class="card-text">
+                Curso on-line de um ano voltado ao desenvolvimento espiritual.
+                Três módulos: Fé, Esperança e Amor. Duração: 1 ano
+              </div>
+            </div>
+            <a href="https://inchur.ch/5iccp" class="btn-card" target="_blank">Inscrever em Nov</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-video">
+            <iframe src="https://www.youtube.com/embed/N58n0FUubWo?si=AtlKOPNryVeB1KJl" title="Vídeo Grego"
+              allowfullscreen></iframe>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3 class="card-title">Introdução ao Grego</h3>
+              <div class="card-text">
+                Ferramentas essenciais para o aprendizado da língua original
+                da Bíblia, com foco no estudo do texto bíblico. Aulas
+                presenciais. Duração: 1 ano
+              </div>
+            </div>
+            <a href="https://inchur.ch/z42cG" class="btn-card" target="_blank">Inscrever no App</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-video">
+            <iframe src="https://www.youtube.com/embed/PoR61AqTtos?si=Um7Xz5B_msVT0i7S" title="Vídeo História"
+              allowfullscreen></iframe>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3 class="card-title">História da Igreja</h3>
+              <div class="card-text">
+                Estudo do 1º ao 4º século, abordando as principais doutrinas
+                cristãs e o desenvolvimento do cânon. Aulas on-line. Duração:
+                1 ano
+              </div>
+            </div>
+            <a href="https://inchur.ch/zBfy6" class="btn-card" target="_blank">Inscrever no App</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-cta">
+      <h2>
+        UMA FÉ BEM FUNDAMENTADA <br />
+        COMEÇA PELO <span>ALICERCE!</span>
+      </h2>
+    </div>
+  </footer>
+</body>
+
+</html>Ï
